@@ -7,3 +7,6 @@ if status is-interactive
     starship init fish | source
     zoxide init fish | source
 end
+
+# Machine-specific settings, not tracked in the repo
+test -f ~/.config/fish/config.local.fish; and source ~/.config/fish/config.local.fish

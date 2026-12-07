@@ -17,7 +17,9 @@ brew "helix"
 brew "hashicorp/tap/terraform"
 brew "terragrunt"
 
-# Apps
-cask "ghostty"
-cask "zed"
-cask "font-jetbrains-mono-nerd-font"
+# Apps (macOS only)
+if OS.mac?
+  cask "ghostty"
+  cask "zed"
+  cask "font-jetbrains-mono-nerd-font"
+end

@@ -3,6 +3,7 @@ font-family = JetBrainsMono Nerd Font
 font-size = 13
 
 shell-integration = fish
+shell-integration-features = ssh-env,ssh-terminfo
 mouse-hide-while-typing = true
 background-blur-radius = 20
 
