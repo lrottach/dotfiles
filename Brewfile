@@ -14,7 +14,7 @@ brew "fastfetch"
 brew "stow"
 brew "gh"
 brew "helix"
-brew "hashicorp/tap/terraform"
+brew "hashicorp/tap/terraform", trusted: true
 brew "terragrunt"
 
 # Apps (macOS only)
