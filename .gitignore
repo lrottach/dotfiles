@@ -1,15 +1,12 @@
-## Zed Editor
-zed/.config/zed/prompts/prompts-library-db.0.mdb/lock.mdb
-zed/prompts/*
+.DS_Store
+*.bak
 
-## Fish Shell
-fishd.*
-fish_history
-**/fish_variables
-**/functions
-config.local.fish
-fish/.config/fish/fish_plugins
+# fish: machine-local state
 fish/.config/fish/fish_variables
-fish/.config/fish/functions/
-fish/.config/fish/conf.d/
-fish/.config/fish/completions/
+fish/.config/fish/config.local.fish
+
+# atuin: installer receipt
+atuin/.config/atuin/atuin-receipt.json
+
+# zed: generated data
+zed/.config/zed/prompts/

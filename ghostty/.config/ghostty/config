@@ -1,19 +1,10 @@
+theme = pro
+font-family = JetBrainsMono Nerd Font
+font-size = 13
+
 shell-integration = fish
+mouse-hide-while-typing = true
+background-blur-radius = 20
 
 keybind = shift+enter=text:\n
-theme = dark:pro,light:alucard
-font-size = 13
-font-family = JetBrainsMono Nerd Font
-mouse-hide-while-typing = true
-window-decoration = true
-
-background-blur-radius = 20
-background-opacity = 1.0
-
-# Keybindings
 keybind = super+shift+h=goto_split:right
-
-# Required for Zellij
-macos-option-as-alt = left
-keybind = alt+left=unbind
-keybind = alt+right=unbind

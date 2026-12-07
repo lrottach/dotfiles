@@ -1,62 +1,23 @@
-// Zed keymap
-//
-// For information on binding keys, see the Zed
-// documentation: https://zed.dev/docs/key-bindings
-//
-// To see the default key bindings run `zed: open default keymap`
-// from the command palette.
+// Zed keymap: https://zed.dev/docs/key-bindings
 [
   {
     "context": "Workspace",
     "bindings": {
-      // "shift shift": "file_finder::Toggle"
-    },
-  },
-  {
-    "context": "Editor && vim_mode == insert && !menu",
-    "bindings": {
-      // "j k": "vim::SwitchToNormalMode"
-    },
-  },
-  {
-    "context": "Workspace",
-    "bindings": {
       "cmd-t": "terminal_panel::Toggle",
-    },
+      "cmd-k cmd-c": "agent::ToggleFocus",
+      "cmd-k cmd-e": "project_panel::ToggleFocus",
+      "cmd-k cmd-g": "git_panel::ToggleFocus"
+    }
   },
   {
     "context": "(Editor && mode == full)",
-    "bindings": {
-      "cmd-e": null,
-    },
-  },
-  {
-    "bindings": {
-      "cmd-e": "editor::ToggleFocus",
-    },
-  },
-  {
-    "context": "Workspace",
-    "bindings": {
-      "cmd-k cmd-c": "agent::ToggleFocus",
-    },
+    "bindings": { "cmd-e": null }
   },
   {
     "context": "Editor",
-    "bindings": {
-      "cmd-k cmd-l": null,
-    },
+    "bindings": { "cmd-k cmd-l": null }
   },
   {
-    "context": "Workspace",
-    "bindings": {
-      "cmd-k cmd-e": "project_panel::ToggleFocus",
-    },
-  },
-  {
-    "context": "Workspace",
-    "bindings": {
-      "cmd-k cmd-g": "git_panel::ToggleFocus",
-    },
-  },
+    "bindings": { "cmd-e": "editor::ToggleFocus" }
+  }
 ]
