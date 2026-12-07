@@ -8,11 +8,39 @@ if [ "$(uname)" = Darwin ]; then
     packages+=(ghostty zed)
 fi
 
-# Homebrew (and its prerequisites on Ubuntu)
+# Ubuntu: Homebrew prerequisites, .NET SDK and PowerShell (Microsoft's recommended apt sources)
 if [ "$(uname)" = Linux ]; then
+    dotnet_version=11.0 # latest GA .NET; bump when a new version ships
+
     sudo apt-get update
-    sudo apt-get install -y build-essential procps curl file git
+    sudo apt-get install -y build-essential procps curl file git software-properties-common
+
+    # .NET: Ubuntu's .NET backports PPA
+    sudo add-apt-repository -y ppa:dotnet/backports
+
+    # PowerShell: Microsoft package repository
+    if ! dpkg -s packages-microsoft-prod >/dev/null 2>&1; then
+        ubuntu_version="$(. /etc/os-release && echo "$VERSION_ID")"
+        deb="$(mktemp --suffix=.deb)"
+        curl -fsSL "https://packages.microsoft.com/config/ubuntu/$ubuntu_version/packages-microsoft-prod.deb" -o "$deb"
+        sudo dpkg -i "$deb"
+        rm "$deb"
+    fi
+
+    # Never take .NET from the Microsoft repository (avoids package mix-ups)
+    printf 'Package: dotnet* aspnet* netstandard*\nPin: origin "packages.microsoft.com"\nPin-Priority: -10\n' |
+        sudo tee /etc/apt/preferences.d/dotnet-microsoft >/dev/null
+
+    sudo apt-get update
+    sudo apt-get install -y "dotnet-sdk-$dotnet_version"
+    if [ "$(dpkg --print-architecture)" = amd64 ]; then
+        sudo apt-get install -y powershell
+    else
+        echo "Skipping PowerShell: Microsoft's apt repository only has it for x64"
+    fi
 fi
+
+# Homebrew
 if ! command -v brew >/dev/null; then
     for brew in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
         [ -x "$brew" ] && break
