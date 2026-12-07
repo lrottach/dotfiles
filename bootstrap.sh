@@ -48,3 +48,6 @@ fi
 if [ "$current_shell" != "$fish_path" ]; then
     sudo chsh -s "$fish_path" "$USER"
 fi
+
+echo
+echo "Done. Open a new session, or start fish now with: exec $fish_path"

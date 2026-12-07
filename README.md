@@ -13,6 +13,8 @@ git clone https://github.com/lrottach/dotfiles.git ~/.dotfiles
 
 This installs Homebrew if missing (on Ubuntu with its apt prerequisites), installs everything in the `Brewfile` (apps only on macOS), links the packages into `~`, installs the fish plugins and makes fish the login shell. It is safe to re-run.
 
+When it finishes, open a new terminal or SSH session to land in fish (the script prints the full path if you want to start it right away).
+
 If a config file already exists where a link should go (e.g. `~/.gitconfig`), stow stops without changing anything: move the file aside and run the script again.
 
 ## Day to day
