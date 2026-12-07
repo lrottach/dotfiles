@@ -57,8 +57,8 @@ fi
 # Packages and apps
 brew bundle --file=Brewfile
 
-# Link packages into ~ (options in .stowrc)
-stow "${packages[@]}"
+# Link packages into ~ (options in .stowrc); -R also removes links to files deleted from the repo
+stow -R "${packages[@]}"
 
 # Fish plugins listed in fish_plugins
 fish -c 'curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source && fisher update'
