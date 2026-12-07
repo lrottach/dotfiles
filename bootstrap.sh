@@ -1,14 +1,13 @@
-# Setup - zoxide
-brew install zoxide
-brew insatll fzf
+#!/usr/bin/env bash
+# Set up a Mac from this repo. Requires Homebrew. Safe to re-run.
+set -euo pipefail
+cd "$(dirname "$0")"
 
-# Setup - fish shell
-# +++++++++++++++++++++++++++++++++++
+# Packages and apps
+brew bundle --file=Brewfile
 
-# Install 'fisher'
-# Link: https://github.com/jorgebucaran/fisher
-curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source && fisher install jorgebucaran/fisher
+# Link every package into ~ (options in .stowrc)
+stow */
 
-# Install 'nvm.fish' for node version management
-# Link: https://github.com/jorgebucaran/nvm.fish
-fisher install jorgebucaran/nvm.fish
+# Fish plugins listed in fish_plugins
+fish -c 'curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source && fisher update'
