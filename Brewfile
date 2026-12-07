@@ -1,3 +1,6 @@
+# Everything this setup installs. After `brew install`, add the package here.
+# Check for drift: brew bundle cleanup --file=~/.dotfiles/Brewfile
+
 tap "hashicorp/tap"
 
 # Shell
